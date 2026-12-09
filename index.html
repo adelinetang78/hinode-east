@@ -338,11 +338,12 @@ footer .brand{color:#E2DDD3;margin:0}
   <div class="wrap">
     <p class="kicker">How we work</p>
     <h2>From first conversation to signed agreement</h2>
+    <p class="lede" style="margin-top:16px">How a market entry and retail listing engagement runs, from start to shelf. The Market Entry Diagnostic covers the first two steps.</p>
     <ol class="steps">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--goldInk)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-compass"/></svg><small></small><h3>Assess the fit</h3><p>Which markets and channels suit your product, price point and margins — and which don't.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--goldInk)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-compass"/></svg><small></small><h3>Assess the fit</h3><p>Which markets and channels suit your product and price point — and which don't.</p></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--goldInk)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-shield"/></svg><small></small><h3>Get compliance-ready</h3><p>Registration, labelling, certificates and Halal mapped market by market before anyone ships.</p></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--goldInk)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-hands"/></svg><small></small><h3>Warm introductions</h3><p>Shortlisted, vetted distributors and buyers we already know.</p></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--goldInk)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-sign"/></svg><small></small><h3>Negotiate &amp; sign</h3><p>Pricing, margins and terms benchmarked, and the relationship managed through to agreement.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--goldInk)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-sign"/></svg><small></small><h3>Negotiate &amp; sign</h3><p>Pricing and terms benchmarked, and the relationship managed through to agreement.</p></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--goldInk)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-rise"/></svg><small></small><h3>Launch &amp; grow</h3><p>Onboarding, first orders and ranging — then building the presence market by market.</p></li>
     </ol>
   </div>
@@ -407,6 +408,7 @@ footer .brand{color:#E2DDD3;margin:0}
       <label>Your name<input id="f-name" name="name" type="text" autocomplete="name" placeholder="Full name" required/></label>
       <label>Email address<input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required/></label>
       <label>I am a…<select id="f-type" name="type"><option>Brand owner / manufacturer</option><option>Retailer / buyer</option><option>Distributor</option><option>Investor</option><option>Other</option></select></label>
+      <label>I'm interested in…<select id="f-offer" name="offer"><option>Not sure yet</option><option>Retail Listing Retainer</option><option>Market Entry Diagnostic</option><option>Import &amp; Compliance Retainer</option><option>FMCG Due Diligence</option><option>Sourcing for retailers</option></select></label>
       <label>Your message<textarea id="f-msg" name="message" placeholder="Your product, category and the markets you are looking at" required></textarea></label>
       <label style="position:absolute;left:-9999px" aria-hidden="true">Leave this empty<input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off"/></label>
       <button class="btn btn-gold" type="submit">Send message</button>
@@ -449,6 +451,8 @@ footer .brand{color:#E2DDD3;margin:0}
     const v=id=>document.getElementById(id).value.trim();
     const data={name:v('f-name'),email:v('f-email'),type:v('f-type'),message:v('f-msg'),website:v('f-web')};
     if(!data.name||!/^\S+@\S+\.\S+$/.test(data.email)||!data.message){m.textContent='Please add your name, a valid email and a short message.';return}
+    /* the offer goes at the top of the message, so the existing Apps Script and Sheet columns need no change */
+    data.message='Interested in: '+v('f-offer')+'\n\n'+data.message;
     btn.disabled=true;m.textContent='Sending…';
     try{
       await fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)});
